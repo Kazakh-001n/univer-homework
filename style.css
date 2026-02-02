@@ -1,0 +1,128 @@
+:root {
+    --dark-blue: #0d1b2e;
+    --gold: #b88e5d;
+    --light-bg: #f8f9fa;
+    --text-main: #1a1a1a;
+}
+
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: white;
+    color: var(--text-main);
+}
+
+/* ШАПКА */
+.header {
+    background-color: var(--dark-blue);
+    color: white;
+    padding: 10px 5%;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+}
+
+.logo img { height: 70px; }
+
+.small-nav a {
+    color: #cbd5e0;
+    text-decoration: none;
+    font-size: 11px;
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+.main-nav {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 15px 0;
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* СЕТКА (GRID) */
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Левая колонка шире правой */
+    gap: 40px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 24px;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* КАРТОЧКА НОВОСТИ */
+.feature-card img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.image-container { position: relative; }
+
+.date-badge {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: var(--gold);
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+}
+
+.feature-card h3 {
+    margin-top: 15px;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+/* СПИСОК СОБЫТИЙ */
+.event-item {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.event-date {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 2px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+/* АДАПТИВНОСТЬ (Media Queries) */
+@media (max-width: 900px) {
+    .content-grid {
+        grid-template-columns: 1fr; /* На телефонах всё в один ряд */
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        font-size: 11px;
+    }
+
+    .top-nav {
+        flex-direction: column;
+        text-align: center;
+    }
+}
